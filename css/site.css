@@ -1786,6 +1786,39 @@ h1, h2, h3 {
 .store-hours__time, .store-hours__big { color: var(--blue); }
 .store-hours__time { font-family: var(--font-serif); font-variation-settings: "opsz" 110, "SOFT" 40, "wght" 640; }
 
+/* Holiday promo strip (top of index.html and pricing.html). It shows and hides
+   itself by date; see the comment next to its markup. Ink on --amber 10.1:1.
+   -------------------------------------------------------------------------- */
+.promo { background: var(--grain), var(--amber); color: var(--ink); border-bottom: 2px solid var(--ink); }
+.promo__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 40px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+.promo__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-variation-settings: "opsz" 72, "SOFT" 40, "wght" 640;
+  font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+  line-height: 1.2;
+}
+.promo__dates { white-space: nowrap; }
+.promo__offers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.promo__offers strong { font-size: 1.2em; font-weight: 800; }
+
 /* 18. Hover: fine pointers only
    -------------------------------------------------------------------------- */
 @media (hover: hover) and (pointer: fine) {
