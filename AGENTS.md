@@ -165,10 +165,10 @@ only with new confirmation from MT.
   still works with JavaScript off (all price tabs show, the form is a plain
   form, FAQ uses native `<details>`).
 - **Holiday promo strip:** `#holiday-promo`, first block in `<main>` of
-  `index.html` and `pricing.html` (style: `.promo` in `site.css`). The small
+  `index.html`, `pricing.html` and `contact.html` (style: `.promo` in `site.css`). The small
   script right after it shows it only from Dec 14, 2026 to the end of Jan 14,
   2027, Toronto time; otherwise, and with JavaScript off, it stays hidden. To
-  reuse it, change the text and the two dates in both pages.
+  reuse it, change the text and the two dates in all three pages.
 - **Images and video:**
   - Real photo: `img/laundromat_img.jpg` (MT's dryers, 640×480) on the
     Self-serve service card and behind the booking band.
@@ -390,7 +390,7 @@ facts in this file always win over a design suggestion.
     the shop through Google asked for one.
 
 11. **After Jan 14, 2027:** the holiday promo strip hides itself; nothing has to be
-    done on time. Its markup can be deleted from both pages later as tidying.
+    done on time. Its markup can be deleted from the three pages later as tidying.
 
 ## Session log
 
@@ -440,10 +440,11 @@ file under Codex's 32 KiB limit).
 - **2026-12-21 (evening), Claude (Cowork).**
   - The site owner asked for MT's holiday promo on the site, taking itself down
     after Jan 14. Added the self-expiring strip to `index.html` and
-    `pricing.html` (see "Where things are in the code"). No prices changed.
+    `pricing.html`, then `contact.html` (two ad groups land there); see "Where
+    things are in the code". No prices changed.
   - Verified in Chromium: 42 date and time-zone cases (shown Dec 14 to Jan 14,
     hidden before and after), a page left open past the deadline, JavaScript
     off, and no sideways scroll at 320, 390 and 1280 px.
   - Moved the 2026-11-03 entry to the archive (file size rule).
-  - Where: `main`; live once pushed.
+  - Where: `main`, pushed and live.
   - Next: ask MT about the holiday hours (open item 3).
