@@ -1786,7 +1786,7 @@ h1, h2, h3 {
 .store-hours__time, .store-hours__big { color: var(--blue); }
 .store-hours__time { font-family: var(--font-serif); font-variation-settings: "opsz" 110, "SOFT" 40, "wght" 640; }
 
-/* Holiday promo strip (top of index.html and pricing.html). It shows and hides
+/* Holiday promo strip (top of the three content pages). It shows and hides
    itself by date; see the comment next to its markup. Ink on --amber 10.1:1.
    -------------------------------------------------------------------------- */
 .promo { background: var(--grain), var(--amber); color: var(--ink); border-bottom: 2px solid var(--ink); }
