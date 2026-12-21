@@ -111,6 +111,9 @@ only with new confirmation from MT.
 - **Turnaround:** ready in 1 day. Same-day is an add-on "fast service"; its price is **not known yet**.
 - **Pickup & delivery:** free within 2 km, minimum 20 lbs (the site writes `2&nbsp;km`).
 - **Services:** dry cleaning, wash & fold, pickup & delivery, alterations ("ask in store for pricing"), ATM on site.
+- **Holiday promo (MT, Dec 2026):** Dec 14, 2026 to Jan 14, 2027. 20% off all dry
+  cleaning and wash & fold; bills over $100 get 25% off. A bill of exactly $100
+  gets 20% (confirmed by the site owner on 2026-12-21).
 - **Dry-cleaning price list:** the item list on `pricing.html`, effective Jun 1, 2026. HST applies to all prices.
 - **Social:** no Instagram. A Facebook page exists but still carries another business's name, so do not link it until it is renamed.
 
@@ -161,6 +164,11 @@ only with new confirmation from MT.
   customer's email app with a pre-filled message to the shop email. Everything
   still works with JavaScript off (all price tabs show, the form is a plain
   form, FAQ uses native `<details>`).
+- **Holiday promo strip:** `#holiday-promo`, first block in `<main>` of
+  `index.html` and `pricing.html` (style: `.promo` in `site.css`). The small
+  script right after it shows it only from Dec 14, 2026 to the end of Jan 14,
+  2027, Toronto time; otherwise, and with JavaScript off, it stays hidden. To
+  reuse it, change the text and the two dates in both pages.
 - **Images and video:**
   - Real photo: `img/laundromat_img.jpg` (MT's dryers, 640×480) on the
     Self-serve service card and behind the booking band.
@@ -329,9 +337,10 @@ facts in this file always win over a design suggestion.
      add-on ends in 5 ($4.25). Typo for $4.25? The site keeps $4.24 until MT says.
 3. **MT's Google listing:** shorten the business name to just "Southern Star Coin
    Laundry" (Google's rules forbid extra keywords in the name) and list the services
-   and categories instead. If the listing shows Saturday attendant/pickup hours from
-   9 AM (for example under "More hours"), change them to 10 AM to match the site
-   (MT's change of 2026-12-21). Leave the main opening hours at 5 AM to 11 PM.
+   and categories instead. Saturday Pickup hours on the listing were changed to
+   10 AM on 2026-12-21. The listing also has special hours (Dec 24 and 25: 5 AM to
+   7 PM; Dec 31: 5 AM to 5 PM; Jan 1: 5 AM to 11 PM); the site only says holiday
+   hours may differ. Ask MT before adding them to the site.
 4. **Domain email (steps given 2026-11-03):** `info@southernstarlaundry.com`
    through Porkbun's free email forwarding (receive only, up to 20 addresses, no
    catch-all) to the shop Gmail; its MX and SPF records are already on the .com
@@ -380,30 +389,16 @@ facts in this file always win over a design suggestion.
     and a QR code to the site or the Google Maps listing. A customer who found
     the shop through Google asked for one.
 
+11. **After Jan 14, 2027:** the holiday promo strip hides itself; nothing has to be
+    done on time. Its markup can be deleted from both pages later as tidying.
+
 ## Session log
 
 Newest entry last. Each entry: date, agent, what changed, where it is (branch, PR,
-merged/live), and what is next. Entries from 2026-10-07 to 2026-11-02 are in
+merged/live), and what is next. Entries from 2026-10-07 to 2026-11-03 are in
 `handoff/11 Session log archive.md` (moved unchanged on 2026-12-21 to keep this
 file under Codex's 32 KiB limit).
 
-- **2026-11-03, Claude Code.**
-  - The site owner confirmed the `.ca` redirects to the .com and asked for the
-    info@ email and everything needed before Google Search Console.
-  - Sitemap `lastmod` was hard-coded to 2026-10-23. `tools/seo/build_seo.py`
-    now takes each page's last commit date from git (today if it has
-    uncommitted edits); the sitemap now says 2026-11-02. Build re-run
-    (idempotent), 101 SEO checks pass, stale-value check clean. Checked the live
-    `robots.txt` (allows all, points at the .com sitemap, served over HTTPS
-    with HSTS). Every page name of the old site (`about`, `service`, `pricing`,
-    `contact`, `index`) still exists, so no old URL 404s.
-  - Gave the site owner the Porkbun email-forward steps and the Search Console /
-    Bing / Google Business Profile steps (open items 1 and 4). Nothing on
-    Porkbun or Google was changed by the agent (no access).
-  - Where: `main`, pushed and live (sitemap change only, no visible change).
-  - Next: when the site owner says info@ works, switch the site's email (open
-    item 4); after Search Console verifies, check the sitemap shows "Success"
-    and nothing in Pages is unexpectedly "not indexed"; then item 5.
 - **2026-12-21, Claude Code.**
   - MT (through the site owner) changed Saturday attendant & pickup hours to
     start at 10 AM, like Sunday: Sat is now 10 AM – 11 PM. Store hours (5 AM –
@@ -442,3 +437,13 @@ file under Codex's 32 KiB limit).
   - Where: `main`, pushed. No visible site change.
   - Next: unchanged: open items 1 (Search Console), 3 (Google listing), 4
     (info@), 10 (business card, if wanted).
+- **2026-12-21 (evening), Claude (Cowork).**
+  - The site owner asked for MT's holiday promo on the site, taking itself down
+    after Jan 14. Added the self-expiring strip to `index.html` and
+    `pricing.html` (see "Where things are in the code"). No prices changed.
+  - Verified in Chromium: 42 date and time-zone cases (shown Dec 14 to Jan 14,
+    hidden before and after), a page left open past the deadline, JavaScript
+    off, and no sideways scroll at 320, 390 and 1280 px.
+  - Moved the 2026-11-03 entry to the archive (file size rule).
+  - Where: `main`; live once pushed.
+  - Next: ask MT about the holiday hours (open item 3).

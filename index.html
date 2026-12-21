@@ -391,6 +391,33 @@
 
   <main id="main">
 
+    <!-- Holiday promo. Shows itself only from Dec 14, 2026 to the end of Jan 14,
+         2027, Toronto time (EST, UTC-5). Hidden before, after, and with JavaScript
+         off, so it can never stay up late. Same block on index.html and pricing.html.
+         The script sits right here so the page does not jump. -->
+    <aside class="promo" id="holiday-promo" aria-labelledby="promo-title" hidden>
+      <div class="container promo__inner">
+        <p class="promo__title" id="promo-title">Holiday Special, <span class="promo__dates">Dec&nbsp;14 to Jan&nbsp;14</span></p>
+        <ul class="promo__offers">
+          <li><strong>20%&nbsp;off</strong> all dry cleaning and wash and fold.</li>
+          <li><strong>25%&nbsp;off</strong> orders over&nbsp;$100.</li>
+        </ul>
+      </div>
+    </aside>
+    <script>
+      (function (promo) {
+        var from = Date.parse('2026-12-14T00:00:00-05:00');
+        var until = Date.parse('2027-01-15T00:00:00-05:00');
+        function check() {
+          var now = Date.now();
+          promo.hidden = !(now >= from && now < until);
+        }
+        check();
+        setInterval(check, 60000);
+        window.addEventListener('pageshow', check);
+      })(document.getElementById('holiday-promo'));
+    </script>
+
     <!-- 2. Hero -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__bg" aria-hidden="true">
