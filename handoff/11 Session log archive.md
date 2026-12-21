@@ -1,11 +1,11 @@
 ---
-title: Session log archive (Oct 7 to Nov 2, 2026)
+title: Session log archive (Oct 7 to Nov 3, 2026)
 project: Southern Star Coin Laundry website
 updated: 2026-12-21
 tags: [southern-star, website, handoff, history]
 ---
 
-# Session log archive (Oct 7 to Nov 2, 2026)
+# Session log archive (Oct 7 to Nov 3, 2026)
 
 Back to [[00 Start here]]. These are the oldest Session log entries from
 `AGENTS.md`, moved here unchanged on 2026-12-21 so that `AGENTS.md` stays under
@@ -311,3 +311,20 @@ time of each entry, not today. For the summary, see [[04 Work history A to Z]].
   - Next: open item 1's follow-ups (Search Console, Google listing link,
     optional one-hop redirect), item 4 (info@ forwarding), item 8 (phone
     check).
+- **2026-11-03, Claude Code.**
+  - The site owner confirmed the `.ca` redirects to the .com and asked for the
+    info@ email and everything needed before Google Search Console.
+  - Sitemap `lastmod` was hard-coded to 2026-10-23. `tools/seo/build_seo.py`
+    now takes each page's last commit date from git (today if it has
+    uncommitted edits); the sitemap now says 2026-11-02. Build re-run
+    (idempotent), 101 SEO checks pass, stale-value check clean. Checked the live
+    `robots.txt` (allows all, points at the .com sitemap, served over HTTPS
+    with HSTS). Every page name of the old site (`about`, `service`, `pricing`,
+    `contact`, `index`) still exists, so no old URL 404s.
+  - Gave the site owner the Porkbun email-forward steps and the Search Console /
+    Bing / Google Business Profile steps (open items 1 and 4). Nothing on
+    Porkbun or Google was changed by the agent (no access).
+  - Where: `main`, pushed and live (sitemap change only, no visible change).
+  - Next: when the site owner says info@ works, switch the site's email (open
+    item 4); after Search Console verifies, check the sitemap shows "Success"
+    and nothing in Pages is unexpectedly "not indexed"; then item 5.

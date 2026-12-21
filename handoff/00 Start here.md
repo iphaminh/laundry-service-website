@@ -44,7 +44,7 @@ two disagree, `AGENTS.md` wins.
 8. [[08 How to make changes]]: step-by-step runbook with a worked example.
 9. [[09 Open items and next steps]]: what is waiting, and on whom.
 10. [[10 Prompt for a new AI]]: a copy-paste prompt to start ChatGPT, Gemini or another AI.
-11. [[11 Session log archive]]: the detailed log of Oct 7 to Nov 2, 2026 (newer entries are in `AGENTS.md`).
+11. [[11 Session log archive]]: the detailed log of Oct 7 to Nov 3, 2026 (newer entries are in `AGENTS.md`).
 
 ## Where these notes live
 

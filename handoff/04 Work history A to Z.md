@@ -8,7 +8,7 @@ tags: [southern-star, website, handoff, history]
 # Work history A to Z
 
 Back to [[00 Start here]]. The day-by-day detail (with every check that was run)
-is the **Session log**: Oct 7 to Nov 2, 2026 in [[11 Session log archive]], later
+is the **Session log**: Oct 7 to Nov 3, 2026 in [[11 Session log archive]], later
 entries at the bottom of `AGENTS.md`. Commit ids below can be
 opened at `github.com/iphaminh/laundry-service-website/commit/<id>`.
 

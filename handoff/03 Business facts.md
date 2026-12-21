@@ -27,6 +27,7 @@ site, in `tools/seo/build_seo.py` where it is typed, in `AGENTS.md` and here.
   - Sat: 10 AM to 11 PM (was 9 AM; MT changed it on Dec 21, 2026)
   - Sun: 10 AM to 11 PM
 - **Wash & fold:** $1.80/lb. **Fold only:** $1.00/lb. Minimum 10 lbs.
+- **Holiday promo:** Dec 14, 2026 to Jan 14, 2027. 20% off all dry cleaning and wash & fold; bills over $100 get 25% off (exactly $100 gets 20%). The strip on the site hides itself after Jan 14.
 - **Turnaround:** ready in 1 day. Same-day "fast service" is an add-on; **its price is not known yet**.
 - **Pickup & delivery:** free within 2 km, minimum 20 lbs (the site writes `2&nbsp;km`).
 - **Services:** dry cleaning, wash & fold, pickup & delivery, alterations ("ask in store for pricing"), ATM on site.
