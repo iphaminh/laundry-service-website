@@ -87,10 +87,11 @@ only with new confirmation from MT.
 - **Email:** southernstarcoinlaundry@gmail.com
 - **Google Maps listing:** https://maps.app.goo.gl/hLKiNmSBhVdrMN4HA (about 4.2 stars from about 100 reviews as of Oct 2026)
 - **Store hours:** open every day, 5 AM to 11 PM. Holiday hours may differ.
-- **Attendant & pickup hours** (copied from the Google listing):
+- **Attendant & pickup hours** (copied from the Google listing; Saturday changed
+  by MT on 2026-12-21):
   - Mon, Wed, Thu, Fri: 10 AM to 5 PM, and 7 to 11 PM
   - Tue: 7 to 11 PM only
-  - Sat: 9 AM to 11 PM
+  - Sat: 10 AM to 11 PM
   - Sun: 10 AM to 11 PM
 - **Wash & Fold:** $1.80/lb. Fold only: $1.00/lb. Minimum 10 lbs.
 - **Turnaround:** ready in 1 day. Same-day is an add-on "fast service"; its price is **not known yet**.
@@ -257,7 +258,7 @@ same `SKILL.md` files as guides. They are advice for the agent, not part of the
 website, and `.vercelignore` keeps `.claude/` off the live site. The business
 facts in this file always win over a design suggestion.
 
-## Status (as of 2026-11-03)
+## Status (as of 2026-12-21)
 
 - **Live on `main` since 2026-10-27:** the full rebuild (phone-first, SEO +
   AI-search work, AI photos and a hero video, design C "neighbourhood
@@ -298,7 +299,8 @@ facts in this file always win over a design suggestion.
      add-on ends in 5 ($4.25). Typo for $4.25? The site keeps $4.24 until MT says.
 3. **MT's Google listing:** shorten the business name to just "Southern Star Coin
    Laundry" (Google's rules forbid extra keywords in the name) and list the services
-   and categories instead.
+   and categories instead. If the listing shows Saturday attendant/pickup hours from
+   9 AM, change them to 10 AM to match the site (MT's change of 2026-12-21).
 4. **Domain email (steps given 2026-11-03):** `info@southernstarlaundry.com`
    through Porkbun's free email forwarding (receive only, up to 20 addresses, no
    catch-all) to the shop Gmail; its MX and SPF records are already on the .com
@@ -663,3 +665,19 @@ merged/live), and what is next.
   - Next: when the site owner says info@ works, switch the site's email (open
     item 4); after Search Console verifies, check the sitemap shows "Success"
     and nothing in Pages is unexpectedly "not indexed"; then item 5.
+- **2026-12-21, Claude Code.**
+  - MT (through the site owner) changed Saturday attendant & pickup hours to
+    start at 10 AM, like Sunday: Sat is now 10 AM – 11 PM. Store hours (5 AM –
+    11 PM daily) are unchanged.
+  - Changed in all 9 places: `index.html` (How it works table, booking band,
+    FAQ text, and the FAQPage JSON-LD via the build), `contact.html` (hours
+    table, and the business JSON-LD description via the build), `llms.txt` and
+    both copies in `tools/seo/build_seo.py`. "Confirmed business facts" updated.
+    The build moved the sitemap `lastmod` of `/` and `contact.html` to
+    2026-12-21.
+  - Verified: no Saturday "9 AM" left anywhere; 101 SEO checks pass;
+    stale-value check clean; the Saturday rows fit on one line with no sideways
+    scroll at 320, 390 and 1280 px.
+  - Where: `main`, pushed and live.
+  - Next: MT checks the Saturday hours on her Google listing (open item 3).
+    Still open from 2026-11-03: info@ forward and Search Console (items 1, 4).

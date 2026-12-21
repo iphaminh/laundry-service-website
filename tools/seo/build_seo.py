@@ -121,7 +121,7 @@ HOURS = [{'@type': 'OpeningHoursSpecification',
           'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
           'opens': '05:00', 'closes': '23:00'}]
 ATTENDANT = ('Attendant & pickup hours (staff on site for wash & fold, dry cleaning and pickups): '
-             'Mon, Wed, Thu and Fri 10 AM – 5 PM and 7 – 11 PM; Tue 7 – 11 PM; Sat 9 AM – 11 PM; '
+             'Mon, Wed, Thu and Fri 10 AM – 5 PM and 7 – 11 PM; Tue 7 – 11 PM; Sat 10 AM – 11 PM; '
              'Sun 10 AM – 11 PM. Holiday hours may differ.')
 
 def business(description, catalog=True):
@@ -271,7 +271,7 @@ L = [f'# {NAME}', '', f'> {summary}', '',
      '- Attendant & pickup hours (staff on site for wash & fold, dry cleaning and pickups):',
      '  - Mon, Wed, Thu, Fri: 10 AM – 5 PM and 7 – 11 PM',
      '  - Tue: 7 – 11 PM',
-     '  - Sat: 9 AM – 11 PM',
+     '  - Sat: 10 AM – 11 PM',
      '  - Sun: 10 AM – 11 PM', '',
      '## Services and prices', '',
      '- Self-serve coin-operated washers and dryers: ask in store for machine prices.',
