@@ -99,6 +99,22 @@
           "closes": "23:00"
         }
       ],
+      "specialOpeningHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "validFrom": "2026-12-24",
+          "validThrough": "2026-12-25",
+          "opens": "05:00",
+          "closes": "19:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "validFrom": "2026-12-31",
+          "validThrough": "2027-01-01",
+          "opens": "05:00",
+          "closes": "17:00"
+        }
+      ],
       "amenityFeature": [
         {
           "@type": "LocationFeatureSpecification",
@@ -391,11 +407,13 @@
 
   <main id="main">
 
-    <!-- Holiday promo. Shows itself only from Dec 14, 2026 to the end of Jan 14,
-         2027, Toronto time (EST, UTC-5). Hidden before, after, and with JavaScript
-         off, so it can never stay up late. Same block on index.html, pricing.html and
-         contact.html. The script sits right here so the page does not jump. -->
-    <aside class="promo" id="holiday-promo" aria-labelledby="promo-title" hidden>
+    <!-- Holiday promo and holiday hours. Anything with data-from / data-until shows
+         itself only between those two moments (Toronto time, EST = UTC-5): the
+         promo Dec 14 to Jan 14, the hours lines until their dates have passed.
+         Hidden before, after, and with JavaScript off, so nothing stays up late.
+         Same block on index.html, pricing.html and contact.html. The script sits
+         right here so the page does not jump. -->
+    <aside class="promo" id="holiday-promo" aria-labelledby="promo-title" data-from="2026-12-14T00:00:00-05:00" data-until="2027-01-15T00:00:00-05:00" hidden>
       <div class="container promo__inner">
         <p class="promo__title" id="promo-title">Holiday Special, <span class="promo__dates">Dec&nbsp;14 to Jan&nbsp;14</span></p>
         <ul class="promo__offers">
@@ -404,18 +422,28 @@
         </ul>
       </div>
     </aside>
+    <aside class="holiday-hours" id="holiday-hours" aria-labelledby="holiday-hours-title" data-from="2026-12-21T00:00:00-05:00" data-until="2027-01-02T00:00:00-05:00" hidden>
+      <div class="container promo__inner">
+        <p class="holiday-hours__title" id="holiday-hours-title">Holiday hours</p>
+        <ul class="promo__offers">
+          <li data-from="2026-12-21T00:00:00-05:00" data-until="2026-12-26T00:00:00-05:00" hidden><strong>Dec&nbsp;24 and 25:</strong> we close at 7&nbsp;PM.</li>
+          <li data-from="2026-12-21T00:00:00-05:00" data-until="2027-01-02T00:00:00-05:00" hidden><strong>Dec&nbsp;31 and Jan&nbsp;1:</strong> we close at 5&nbsp;PM.</li>
+        </ul>
+      </div>
+    </aside>
     <script>
-      (function (promo) {
-        var from = Date.parse('2026-12-14T00:00:00-05:00');
-        var until = Date.parse('2027-01-15T00:00:00-05:00');
+      (function () {
         function check() {
           var now = Date.now();
-          promo.hidden = !(now >= from && now < until);
+          document.querySelectorAll('[data-from][data-until]').forEach(function (el) {
+            el.hidden = !(now >= Date.parse(el.dataset.from) && now < Date.parse(el.dataset.until));
+          });
         }
         check();
+        document.addEventListener('DOMContentLoaded', check);
         setInterval(check, 60000);
         window.addEventListener('pageshow', check);
-      })(document.getElementById('holiday-promo'));
+      })();
     </script>
 
     <!-- 2. Hero -->

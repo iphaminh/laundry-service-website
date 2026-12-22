@@ -101,6 +101,8 @@ only with new confirmation from MT.
 - **Email:** southernstarcoinlaundry@gmail.com
 - **Google Maps listing:** https://maps.app.goo.gl/hLKiNmSBhVdrMN4HA (about 4.2 stars from about 100 reviews as of Oct 2026)
 - **Store hours:** open every day, 5 AM to 11 PM. Holiday hours may differ.
+- **Holiday hours 2026/27** (MT's printed closure notice): closed at 7 PM on Dec 24
+  and 25, 2026; closed at 5 PM on Dec 31, 2026 and Jan 1, 2027.
 - **Attendant & pickup hours** (copied from the Google listing; Saturday changed
   by MT on 2026-12-21):
   - Mon, Wed, Thu, Fri: 10 AM to 5 PM, and 7 to 11 PM
@@ -164,11 +166,14 @@ only with new confirmation from MT.
   customer's email app with a pre-filled message to the shop email. Everything
   still works with JavaScript off (all price tabs show, the form is a plain
   form, FAQ uses native `<details>`).
-- **Holiday promo strip:** `#holiday-promo`, first block in `<main>` of
-  `index.html`, `pricing.html` and `contact.html` (style: `.promo` in `site.css`). The small
-  script right after it shows it only from Dec 14, 2026 to the end of Jan 14,
-  2027, Toronto time; otherwise, and with JavaScript off, it stays hidden. To
-  reuse it, change the text and the two dates in all three pages.
+- **Holiday strips:** `#holiday-promo` and `#holiday-hours`, first blocks in
+  `<main>` of `index.html`, `pricing.html` and `contact.html`, plus
+  `.holiday-note` in `contact.html#hours` (styles: `.promo`, `.holiday-hours`,
+  `.holiday-note` in `site.css`). The small script after them shows any element
+  that has `data-from` and `data-until` only between those two times; before,
+  after, and with JavaScript off it stays hidden. To reuse, change the text and
+  dates in all three pages. The same holiday hours are typed in `build_seo.py`
+  (`HOLIDAY_HOURS` for the JSON-LD, and one `llms.txt` line).
 - **Images and video:**
   - Real photo: `img/laundromat_img.jpg` (MT's dryers, 640×480) on the
     Self-serve service card and behind the booking band.
@@ -338,9 +343,8 @@ facts in this file always win over a design suggestion.
 3. **MT's Google listing:** shorten the business name to just "Southern Star Coin
    Laundry" (Google's rules forbid extra keywords in the name) and list the services
    and categories instead. Saturday Pickup hours on the listing were changed to
-   10 AM on 2026-12-21. The listing also has special hours (Dec 24 and 25: 5 AM to
-   7 PM; Dec 31: 5 AM to 5 PM; Jan 1: 5 AM to 11 PM); the site only says holiday
-   hours may differ. Ask MT before adding them to the site.
+   10 AM on 2026-12-21. The listing's special hours match MT's
+   notice (Jan 1 was corrected from 11 PM to 5 PM on 2026-12-22).
 4. **Domain email (steps given 2026-11-03):** `info@southernstarlaundry.com`
    through Porkbun's free email forwarding (receive only, up to 20 addresses, no
    catch-all) to the shop Gmail; its MX and SPF records are already on the .com
@@ -389,7 +393,7 @@ facts in this file always win over a design suggestion.
     and a QR code to the site or the Google Maps listing. A customer who found
     the shop through Google asked for one.
 
-11. **After Jan 14, 2027:** the holiday promo strip hides itself; nothing has to be
+11. **After Jan 14, 2027:** the holiday strips hide themselves; nothing has to be
     done on time. Its markup can be deleted from the three pages later as tidying.
 
 ## Session log
@@ -447,4 +451,12 @@ file under Codex's 32 KiB limit).
     off, and no sideways scroll at 320, 390 and 1280 px.
   - Moved the 2026-11-03 entry to the archive (file size rule).
   - Where: `main`, pushed and live.
-  - Next: ask MT about the holiday hours (open item 3).
+- **2026-12-22, Claude (Cowork).**
+  - MT's closure notice (photo from the site owner): added self-expiring holiday
+    hours to the three pages, `contact.html#hours`, the JSON-LD
+    (`specialOpeningHoursSpecification`) and `llms.txt`. The Dec 24/25 line goes
+    after Dec 25, the rest after Jan 1.
+  - Verified: 81 date, time-zone and page cases; a page left open past the
+    deadline; 320, 390 and 1280 px; 101 SEO checks pass.
+  - Where: `main`, pushed and live.
+  - Next: MT may give attendant hours for the four holidays (not on the notice).
