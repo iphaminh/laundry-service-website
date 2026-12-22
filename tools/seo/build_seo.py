@@ -120,6 +120,11 @@ ADDRESS = {'@type': 'PostalAddress', 'streetAddress': 'Unit 10, 3685 Keele Stree
 HOURS = [{'@type': 'OpeningHoursSpecification',
           'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
           'opens': '05:00', 'closes': '23:00'}]
+# Holiday hours (MT's closure notice, Dec 2026). Dated, so safe to leave; replace next year.
+HOLIDAY_HOURS = [{'@type': 'OpeningHoursSpecification', 'validFrom': '2026-12-24', 'validThrough': '2026-12-25',
+                  'opens': '05:00', 'closes': '19:00'},
+                 {'@type': 'OpeningHoursSpecification', 'validFrom': '2026-12-31', 'validThrough': '2027-01-01',
+                  'opens': '05:00', 'closes': '17:00'}]
 ATTENDANT = ('Attendant & pickup hours (staff on site for wash & fold, dry cleaning and pickups): '
              'Mon, Wed, Thu and Fri 10 AM – 5 PM and 7 – 11 PM; Tue 7 – 11 PM; Sat 10 AM – 11 PM; '
              'Sun 10 AM – 11 PM. Holiday hours may differ.')
@@ -132,6 +137,7 @@ def business(description, catalog=True):
          'hasMap': MAPS, 'sameAs': [MAPS],
          'areaServed': [{'@type': 'City', 'name': 'North York'}, {'@type': 'City', 'name': 'Toronto'}],
          'openingHoursSpecification': HOURS,
+         'specialOpeningHoursSpecification': HOLIDAY_HOURS,
          'amenityFeature': [
              {'@type': 'LocationFeatureSpecification', 'name': 'Self-serve coin-operated washers and dryers', 'value': True},
              {'@type': 'LocationFeatureSpecification', 'name': 'ATM on site', 'value': True}]}
@@ -268,6 +274,7 @@ L = [f'# {NAME}', '', f'> {summary}', '',
      f'- Google Maps (directions and reviews): {MAPS}', '',
      '## Hours', '',
      '- Store (self-serve washers and dryers): open every day, 5 AM – 11 PM. Holiday hours may differ.',
+     '- Holiday hours: the store closes at 7 PM on Dec 24 and 25, 2026, and at 5 PM on Dec 31, 2026 and Jan 1, 2027.',
      '- Attendant & pickup hours (staff on site for wash & fold, dry cleaning and pickups):',
      '  - Mon, Wed, Thu, Fri: 10 AM – 5 PM and 7 – 11 PM',
      '  - Tue: 7 – 11 PM',
