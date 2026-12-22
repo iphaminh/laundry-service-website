@@ -1,7 +1,7 @@
 ---
 title: Business facts
 project: Southern Star Coin Laundry website
-updated: 2026-12-21
+updated: 2026-12-22
 tags: [southern-star, website, handoff, facts]
 ---
 
@@ -21,6 +21,7 @@ site, in `tools/seo/build_seo.py` where it is typed, in `AGENTS.md` and here.
 - **Email:** southernstarcoinlaundry@gmail.com
 - **Google Maps listing:** https://maps.app.goo.gl/hLKiNmSBhVdrMN4HA (about 4.2 stars from about 100 reviews as of Oct 2026)
 - **Store hours (self-serve):** every day, 5 AM to 11 PM. Holiday hours may differ.
+- **Holiday hours 2026/27:** closed at 7 PM on Dec 24 and 25, 2026; closed at 5 PM on Dec 31, 2026 and Jan 1, 2027.
 - **Attendant & pickup hours** (staff on site for wash & fold, dry cleaning, pickups):
   - Mon, Wed, Thu, Fri: 10 AM to 5 PM, and 7 PM to 11 PM
   - Tue: 7 PM to 11 PM only
