@@ -1818,6 +1818,15 @@ h1, h2, h3 {
   line-height: 1.4;
 }
 .promo__offers strong { font-size: 1.2em; font-weight: 800; }
+/* Holiday hours: a quieter strip under the promo, and a note above the hours
+   cards on contact.html#hours. Each line hides itself once its dates pass. */
+.holiday-hours { background: var(--grain), var(--card); color: var(--ink); border-bottom: 2px solid var(--ink); }
+.holiday-hours .promo__inner { padding-top: 12px; padding-bottom: 12px; }
+.holiday-hours__title { margin: 0; font-weight: 800; line-height: 1.3; }
+.holiday-hours .promo__offers strong { font-size: 1em; }
+.holiday-note { margin: 0 0 24px; padding: 18px 24px; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--amber); color: var(--ink); text-align: center; }
+.holiday-note h3 { margin: 0 0 6px; font-size: 1.3rem; }
+.holiday-note ul { margin: 0; padding: 0; list-style: none; }
 
 /* 18. Hover: fine pointers only
    -------------------------------------------------------------------------- */
